@@ -6452,6 +6452,11 @@ public class ContactsProvider2 extends AbstractContactsProvider
         }
     }
 
+    static Cursor createEmptyCursor(final Uri uri,
+            String[] projection, ContactsProvider2 provider) {
+        return createEmptyCursor(uri, projection, provider.isDataProjectionRestricted());
+    }
+
     private static Cursor createEmptyCursor(final Uri uri,
             String[] projection, boolean restrictDataColumns) {
         projection = projection == null
